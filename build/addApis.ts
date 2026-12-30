@@ -5,6 +5,7 @@ import {
   MethodDeclaration,
   SyntaxKind,
 } from "ts-morph"
+import { restoreQueryOperations } from "./query"
 
 const generateBaseAPI = async (sourceFile: SourceFile) => {
   const classes = sourceFile.getClasses()
@@ -35,7 +36,10 @@ const generateBaseAPI = async (sourceFile: SourceFile) => {
   await sourceFile.save()
 }
 
-export default async function(generatedFolder: string) {
+export default async function(
+  generatedFolder: string,
+  queryPaths: ReadonlyMap<string, string>
+) {
   const project = new Project()
   project.addSourceFilesAtPaths(`${generatedFolder}/**/*.ts`)
 
@@ -55,5 +59,6 @@ export default async function(generatedFolder: string) {
 
   const sourceFile = project.getSourceFileOrThrow("api.ts")
 
+  restoreQueryOperations(sourceFile, queryPaths)
   await generateBaseAPI(sourceFile)
 }
