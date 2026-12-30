@@ -13,7 +13,7 @@
   },
   "scripts": {
     "build": "tsx build/index.ts && tsdown",
-    "test": "node --test tests/auth.test.mjs",
+    "test": "tsx --test tests/*.test.mjs",
     "clean": "rimraf bin dist",
     "type-check": "tsc --noEmit --allowJS --project tsconfig.json"
   },
@@ -40,7 +40,8 @@
     "ts-morph": "28.0.0",
     "tsdown": "0.23.10",
     "tsx": "4.23.16",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "yaml": "2.9.1"
   },
   "overrides": {
     "get-uri@8.0.1": {
